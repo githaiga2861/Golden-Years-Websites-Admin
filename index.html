@@ -176,6 +176,19 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
 .btn--dark:hover{background:rgba(255,255,255,.18)}
 .gate__back{display:none}
 
+/* ===== Alerts pop-up + header bell ===== */
+.alertModal{position:fixed;inset:0;z-index:6000;background:rgba(4,20,45,.7);display:none;align-items:center;justify-content:center;padding:20px}
+.alertModal.open{display:flex}
+.alertModal__card{background:#fff;border-radius:22px;max-width:400px;width:100%;padding:30px 24px 22px;text-align:center;box-shadow:var(--shadow-lg)}
+.alertModal__icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#fff}
+.alertModal__icon svg{width:30px;height:30px}
+.alertModal__card h3{font-size:1.3rem}
+.alertModal__card p{font-size:.92rem}
+.bellbtn{position:relative;padding:8px 10px !important}
+.bellbtn::after{content:'';position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:#e05252;border:2px solid #fff}
+@media(max-width:430px){.dash__brand span{display:none}.dash__brand div{font-size:.92rem}}
+@media(max-width:680px){.alertModal{align-items:flex-end;padding:0}.alertModal__card{max-width:none;border-radius:22px 22px 0 0;padding:28px 20px calc(22px + env(safe-area-inset-bottom))}}
+
 /* ===== Phone-friendly layout ===== */
 @media(max-width:680px){
   .picker{align-items:flex-start;padding:calc(62px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
@@ -295,6 +308,7 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
     <div class="dash__top">
       <div class="dash__brand"><img src="/icons/icon-512.png" alt=""><div>Golden Years<span>Home Health Admin</span></div></div>
       <div class="dash__actions">
+        <button class="btn btn--ghost bellbtn gy-bell" style="display:none" onclick="openAlertModal()" aria-label="Turn on alerts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
         <a class="btn btn--ghost" href="https://goldenyearshomehealthllc.com" target="_blank" rel="noopener">View site</a>
         <button class="btn btn--ghost" onclick="goToPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sites</button>
       </div>
@@ -452,6 +466,7 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
     <div class="dash__top">
       <div class="dash__brand"><img src="/icons/icon-512.png" alt=""><div>Golden Years<span>Home Care WA Admin</span></div></div>
       <div class="dash__actions">
+        <button class="btn btn--ghost bellbtn gy-bell" style="display:none" onclick="openAlertModal()" aria-label="Turn on alerts"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
         <a class="btn btn--ghost" href="https://goldenyearshomecarewa.com" target="_blank" rel="noopener">View site</a>
         <button class="btn btn--ghost" onclick="goToPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sites</button>
       </div>
@@ -546,6 +561,15 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
   </div>
 </div>
 
+<div class="alertModal" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="alertModal__card">
+    <span class="alertModal__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+    <h3 id="amTitle">Turn on instant alerts</h3>
+    <p id="amMsg">Get a notification on this device the moment someone applies for a job, sends an enquiry or lead, leaves a review or starts a chat on any Golden Years website.</p>
+    <button class="btn btn--gold btn--full" id="amBtn" onclick="modalAllow()">Allow notifications</button>
+    <button class="btn btn--ghost btn--full" style="margin-top:10px" onclick="closeAlertModal()">Not now</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <!-- INSTALL PROMPT BAR -->
@@ -627,6 +651,7 @@ function enterDashboard(site, tab){
   if(site==='main'){ showScreen('screen-main'); loadAllMain(); if(tab) showTab('m', tab); }
   else { showScreen('screen-hcwa'); loadHcwaLeads(); loadReviews('h'); loadChats('h'); loadSubscribers('h'); if(tab) showTab('h', tab); }
   window.scrollTo(0,0);
+  refreshAlertsUI();
 }
 
 /* ===== Deep links from notifications: /?open=main&tab=applications ===== */
@@ -688,7 +713,7 @@ async function enableAlerts(fromTap){
   }catch(e){
     console.error('Alerts setup failed', e);
     try{ localStorage.setItem('gy_alerts','error'); }catch(_){}
-    if(fromTap) toast('Could not turn on alerts. Check your connection and try again.');
+    if(fromTap) toast('Could not turn on alerts: ' + ((e && (e.message||e.name)) || 'unknown error').slice(0,120));
   }
   refreshAlertsUI();
 }
@@ -702,6 +727,7 @@ async function sendTestAlert(btn){
   if(btn){ btn.disabled=false; btn.textContent='Send test alert'; }
 }
 function refreshAlertsUI(){
+  document.querySelectorAll('.gy-bell').forEach(function(b){ b.style.display = alertsOn() ? 'none' : ''; });
   var box=document.getElementById('alertsBox'); if(!box) return;
   var t=document.getElementById('alertsTitle'), m=document.getElementById('alertsMsg'), a=document.getElementById('alertsAct');
   box.classList.remove('is-on','is-off');
@@ -730,6 +756,28 @@ function refreshAlertsUI(){
     a.innerHTML='<button class="btn btn--gold" onclick="enableAlerts(true)">Allow notifications</button>';
   }
 }
+
+function alertsOn(){ try{ return pushSupported() && Notification.permission==='granted' && localStorage.getItem('gy_alerts')==='on'; }catch(e){ return false; } }
+function openAlertModal(){
+  var m=document.getElementById('amMsg'), b=document.getElementById('amBtn');
+  if(!pushSupported()){
+    m.textContent = /iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? 'On iPhone, open this page in Safari, tap Share → Add to Home Screen, then open GY Admin from your home screen.'
+      : 'Notifications need Chrome. Open this link in Chrome and install the app (menu ⋮ → Install app), then open it from your home screen.';
+    b.style.display='none';
+  } else if(Notification.permission==='denied'){
+    m.textContent='Notifications are blocked for this app. Open phone Settings → Apps → GY Admin (or Chrome) → Notifications → Allow, then come back and tap Try again.';
+    b.style.display=''; b.textContent='Try again';
+  } else { b.style.display=''; b.textContent='Allow notifications'; }
+  document.getElementById('alertModal').classList.add('open');
+}
+function closeAlertModal(){ document.getElementById('alertModal').classList.remove('open'); }
+async function modalAllow(){ closeAlertModal(); await enableAlerts(true); if(!alertsOn()) openAlertModal(); }
+function askForAlertsIfOff(){
+  if(!isAuthed() || alertsOn()) return;
+  setTimeout(function(){ if(!alertsOn() && !document.getElementById('screen-gate').classList.contains('active')) openAlertModal(); }, 1200);
+}
+document.addEventListener('DOMContentLoaded', askForAlertsIfOff);
 
 /* Messages from the service worker: open a dashboard / refresh lists */
 if('serviceWorker' in navigator){
