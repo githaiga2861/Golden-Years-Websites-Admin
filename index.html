@@ -720,7 +720,9 @@ function refreshAlertsUI(){
   } else if(state==='unsupported'){
     box.classList.add('is-off');
     t.textContent='Alerts need the installed app';
-    m.textContent='Open this page in Chrome on Android and install it (menu ⋮ → Install app / Add to Home screen) to get notifications.';
+    m.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)
+      ? 'On iPhone: open this page in Safari, tap Share → Add to Home Screen, then open GY Admin from your home screen and allow notifications.'
+      : 'Open this page in Chrome and install it (menu ⋮ → Install app / Add to Home screen) to get notifications.';
     a.innerHTML='';
   } else {
     t.textContent='Turn on instant alerts';
