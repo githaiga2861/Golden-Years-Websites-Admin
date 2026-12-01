@@ -154,17 +154,94 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
 .tplModal__close{position:absolute;top:16px;right:16px;background:var(--mist);border:none;width:32px;height:32px;border-radius:50%;font-size:1.1rem;line-height:1;cursor:pointer;color:var(--slate)}
 .tplModal__close:hover{background:var(--line-2)}
 .tplModal__body{padding:20px 26px 26px}
+
+/* ===== Instant alerts panel ===== */
+.picker{position:relative}
+.picker__bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-end;padding:calc(16px + env(safe-area-inset-top)) 18px 0}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#dbe7f5;border:1px solid rgba(255,255,255,.22);border-radius:50px;padding:8px 14px;font:600 .8rem 'Inter',sans-serif;cursor:pointer}
+.chipbtn:hover{background:rgba(255,255,255,.16)}
+.chipbtn svg{width:15px;height:15px}
+.alerts{max-width:1140px;margin:0 auto 26px;background:rgba(255,255,255,.07);border:1px solid rgba(198,162,86,.5);border-radius:18px;padding:16px 18px;display:flex;gap:14px;align-items:center;text-align:left}
+.alerts__icon{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#fff}
+.alerts__icon svg{width:22px;height:22px}
+.alerts__txt{flex:1;min-width:0}
+.alerts__txt b{display:block;color:#fff;font-size:.98rem;margin-bottom:2px}
+.alerts__txt span{display:block;color:#a8c0da;font-size:.84rem;line-height:1.45}
+.alerts__act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.alerts__act .btn{padding:10px 18px;font-size:.84rem;white-space:nowrap}
+.alerts.is-on{border-color:rgba(46,204,113,.45)}
+.alerts.is-on .alerts__icon{background:linear-gradient(135deg,#2ecc71,#1e9e57)}
+.alerts.is-off .alerts__icon{background:linear-gradient(135deg,#e05252,#b83232)}
+.btn--dark{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn--dark:hover{background:rgba(255,255,255,.18)}
+.gate__back{display:none}
+
+/* ===== Phone-friendly layout ===== */
+@media(max-width:680px){
+  .picker{align-items:flex-start;padding:calc(62px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+  .picker__bar{padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+  .picker__logo{width:62px;height:62px;margin-bottom:10px}
+  .picker__title{font-size:1.6rem;margin-bottom:4px}
+  .picker__sub{font-size:.92rem;margin-bottom:18px}
+  .alerts{flex-wrap:wrap;padding:14px;margin-bottom:16px;gap:12px}
+  .alerts__act{width:100%;justify-content:stretch}
+  .alerts__act .btn{flex:1;justify-content:center}
+  .picker__grid{gap:12px}
+  .picker__card{position:relative;padding:18px 16px 16px 82px;border-radius:18px;min-height:100px}
+  .picker__card:hover{transform:none}
+  .picker__card img,.picker__card .picker__icon{position:absolute;left:16px;top:18px;width:50px;height:50px;margin:0}
+  .picker__card h3{font-size:1.06rem;margin-bottom:4px}
+  .picker__card p{font-size:.83rem;line-height:1.45}
+  .picker__card .tag{margin-top:10px;font-size:.64rem;padding:4px 10px;letter-spacing:.04em}
+  .gate{padding:24px 14px}
+  .gate__card{padding:30px 20px;border-radius:20px}
+  .field input,.field select,.field textarea{font-size:16px}
+  .dash__top{flex-wrap:nowrap;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;gap:8px}
+  .dash__brand{gap:8px;min-width:0}
+  .dash__brand img{width:32px;height:32px}
+  .dash__brand div{font-size:.96rem;white-space:nowrap}
+  .dash__brand span{font-size:.6rem;letter-spacing:.06em}
+  .dash__actions{gap:6px;flex-shrink:0}
+  .dash__actions .btn{padding:8px 11px;font-size:.76rem;gap:4px}
+  .dash__body{padding:12px 0 calc(90px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 12px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 14px;padding:2px 12px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:9px 16px;font-size:.84rem}
+  .row{flex-direction:column;padding:16px;gap:10px;border-radius:14px}
+  .row__img{width:100%;height:150px}
+  .row h4{font-size:1.02rem}
+  .row .meta{font-size:.8rem;word-break:break-word}
+  .actions{gap:6px}
+  .actions .abtn{flex:1 1 auto;justify-content:center;padding:10px 12px}
+  .formcard{padding:18px 16px;border-radius:14px}
+  .btn{padding:12px 20px}
+  .center h2{font-size:1.4rem}
+  .gold-rule.center{margin:10px auto 14px}
+  .empty{padding:40px 18px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100% - 28px);text-align:center;border-radius:16px}
+  .install-bar{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .install-bar .btn{padding:9px 14px}
+  .tplModal{padding:0;align-items:flex-end}
+  .tplModal__card{max-width:none;border-radius:20px 20px 0 0;max-height:92vh}
+}
 </style>
 </head>
 <body>
 
 <!-- SCREEN 1: SITE PICKER -->
-<div class="screen active" id="screen-picker">
+<div class="screen" id="screen-picker">
   <div class="picker">
+    <div class="picker__bar"><button class="chipbtn" onclick="signOut()">Sign out</button></div>
     <div class="picker__inner">
       <img class="picker__logo" src="/icons/icon-512.png" alt="Golden Years">
       <h1 class="picker__title">Golden Years Admin</h1>
       <p class="picker__sub">Choose which site or tool you'd like to open.</p>
+      <div class="alerts" id="alertsBox">
+        <span class="alerts__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+        <div class="alerts__txt"><b id="alertsTitle">Instant alerts</b><span id="alertsMsg">Get a notification on this device for every new job application, enquiry, lead, review and chat from all websites.</span></div>
+        <div class="alerts__act" id="alertsAct"></div>
+      </div>
       <div class="picker__grid">
         <div class="picker__card" onclick="selectSite('main')">
           <img src="/icons/icon-512.png" alt="">
@@ -190,12 +267,12 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
 </div>
 
 <!-- SCREEN 2: PASSWORD GATE -->
-<div class="screen" id="screen-gate">
+<div class="screen active" id="screen-gate">
   <button class="btn btn--ghost gate__back" onclick="goToPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
   <div class="gate">
     <div class="gate__card">
       <img class="gate__logo" src="/icons/icon-512.png" alt="Golden Years">
-      <span class="eyebrow center" id="gateSiteLabel">Staff Only</span>
+      <span class="eyebrow center" id="gateSiteLabel">Golden Years · Staff Only</span>
       <h2>Enter Admin Password</h2>
       <hr class="gold-rule center">
       <div class="field">
@@ -205,7 +282,8 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
           <button type="button" class="pw-eye" onclick="togglePw()" aria-label="Show or hide password"><svg id="pwEye" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
-      <button class="btn btn--primary btn--full" onclick="checkPw()">Enter Dashboard</button>
+      <button class="btn btn--primary btn--full" onclick="checkPw()">Enter</button>
+      <p class="formnote" style="margin:14px 0 0">One password opens every Golden Years website dashboard. You will be asked once to allow notifications.</p>
       <p class="err" id="pwErr">Incorrect password. Please try again.</p>
     </div>
   </div>
@@ -217,8 +295,8 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
     <div class="dash__top">
       <div class="dash__brand"><img src="/icons/icon-512.png" alt=""><div>Golden Years<span>Home Health Admin</span></div></div>
       <div class="dash__actions">
-        <a class="btn btn--ghost" href="https://goldenyearshomehealthllc.com" target="_blank" rel="noopener">View Site</a>
-        <button class="btn btn--ghost" onclick="signOut()">Sign Out</button>
+        <a class="btn btn--ghost" href="https://goldenyearshomehealthllc.com" target="_blank" rel="noopener">View site</a>
+        <button class="btn btn--ghost" onclick="goToPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sites</button>
       </div>
     </div>
     <div class="dash__body">
@@ -374,8 +452,8 @@ a.picker__card{display:block;text-decoration:none;color:inherit}
     <div class="dash__top">
       <div class="dash__brand"><img src="/icons/icon-512.png" alt=""><div>Golden Years<span>Home Care WA Admin</span></div></div>
       <div class="dash__actions">
-        <a class="btn btn--ghost" href="https://goldenyearshomecarewa.com" target="_blank" rel="noopener">View Site</a>
-        <button class="btn btn--ghost" onclick="signOut()">Sign Out</button>
+        <a class="btn btn--ghost" href="https://goldenyearshomecarewa.com" target="_blank" rel="noopener">View site</a>
+        <button class="btn btn--ghost" onclick="goToPicker()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>All sites</button>
       </div>
     </div>
     <div class="dash__body">
@@ -502,18 +580,22 @@ function fmtDate(d){try{var WA={timeZone:'America/Los_Angeles'};return new Date(
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
 
-/* ===== Navigation flow ===== */
+/* ===== Navigation flow =====
+   One password, entered once on this device, opens every dashboard.
+   Right after the password, the phone asks to allow notifications. */
+const VAPID_PUBLIC = 'BGKZmBJn9akUk24bKKgWXM1RECZX64OG36Es3RBQP5H7M6ZLEX_cqpbSnhKmoCjuqe8P8Tc9c5YCjcS45PKavhs';
+function isAuthed(){ try{ return localStorage.getItem('gy_admin_auth')==='1' || sessionStorage.getItem('gy_admin_auth')==='1'; }catch(e){ return false; } }
 function selectSite(site){
-  CURRENT_SITE = site;
-  try{sessionStorage.setItem('gy_admin_site', site);}catch(e){}
-  document.getElementById('gateSiteLabel').textContent = CONFIGS[site].label + ' — Staff Only';
-  showScreen('screen-gate');
-  document.getElementById('pw').focus();
+  if(!isAuthed()){ showScreen('screen-gate'); return; }
+  enterDashboard(site);
 }
 function goToPicker(){
   CURRENT_SITE = null;
-  try{sessionStorage.removeItem('gy_admin_site');sessionStorage.removeItem('gy_admin_auth');}catch(e){}
+  try{sessionStorage.removeItem('gy_admin_site');}catch(e){}
+  if(location.search) history.replaceState(null,'','/');
   showScreen('screen-picker');
+  window.scrollTo(0,0);
+  refreshAlertsUI();
 }
 function togglePw(){
   var inp=document.getElementById('pw'),eye=document.getElementById('pwEye');
@@ -522,35 +604,143 @@ function togglePw(){
 }
 function checkPw(){
   if(document.getElementById('pw').value===ADMIN_PW){
-    try{sessionStorage.setItem('gy_admin_auth','1');}catch(e){}
-    enterDashboard(CURRENT_SITE);
+    try{localStorage.setItem('gy_admin_auth','1');sessionStorage.setItem('gy_admin_auth','1');}catch(e){}
+    document.getElementById('pw').value='';
+    document.getElementById('pwErr').style.display='none';
+    // Ask for notification permission right away (must happen inside this tap)
+    enableAlerts(true);
+    var dl = deepLink();
+    if(dl){ openDeepLink(dl); } else { showScreen('screen-picker'); }
   }else{document.getElementById('pwErr').style.display='block';}
 }
 function signOut(){
-  try{sessionStorage.removeItem('gy_admin_auth');sessionStorage.removeItem('gy_admin_site');}catch(e){}
+  if(!confirm('Sign out of Golden Years Admin on this device? Notifications will keep arriving.')) return;
+  try{localStorage.removeItem('gy_admin_auth');sessionStorage.removeItem('gy_admin_auth');sessionStorage.removeItem('gy_admin_site');}catch(e){}
   CURRENT_SITE=null; sb=null;
-  showScreen('screen-picker');
+  showScreen('screen-gate');
 }
-function enterDashboard(site){
+function enterDashboard(site, tab){
   CURRENT_SITE = site;
+  try{sessionStorage.setItem('gy_admin_site', site);}catch(e){}
   var cfg = CONFIGS[site];
   sb = supabase.createClient(cfg.url, cfg.key);
-  if(site==='main'){ showScreen('screen-main'); loadAllMain(); }
-  else { showScreen('screen-hcwa'); loadHcwaLeads(); loadReviews('h'); loadChats('h'); loadSubscribers('h'); }
+  if(site==='main'){ showScreen('screen-main'); loadAllMain(); if(tab) showTab('m', tab); }
+  else { showScreen('screen-hcwa'); loadHcwaLeads(); loadReviews('h'); loadChats('h'); loadSubscribers('h'); if(tab) showTab('h', tab); }
+  window.scrollTo(0,0);
 }
 
-/* Restore session on load */
-(function restoreSession(){
+/* ===== Deep links from notifications: /?open=main&tab=applications ===== */
+function deepLink(){
   try{
-    var site = sessionStorage.getItem('gy_admin_site');
-    var auth = sessionStorage.getItem('gy_admin_auth');
-    if(site && auth==='1'){
-      document.addEventListener('DOMContentLoaded', function(){ enterDashboard(site); });
-    } else if (site) {
-      document.addEventListener('DOMContentLoaded', function(){ selectSite(site); });
-    }
+    var q = new URLSearchParams(location.search), site = q.get('open');
+    if(site==='main' || site==='hcwa') return { site: site, tab: (q.get('tab')||'').replace(/[^a-z-]/g,'') };
   }catch(e){}
-})();
+  return null;
+}
+function openDeepLink(dl){
+  if(!dl) return;
+  if(!isAuthed()){ showScreen('screen-gate'); return; }
+  enterDashboard(dl.site, dl.tab);
+}
+
+/* Start: password once, then the cards */
+document.addEventListener('DOMContentLoaded', function(){
+  if(!isAuthed()){ showScreen('screen-gate'); return; }
+  var dl = deepLink();
+  if(dl){ openDeepLink(dl); return; }
+  var site = null; try{ site = sessionStorage.getItem('gy_admin_site'); }catch(e){}
+  if(site==='main' || site==='hcwa') enterDashboard(site); else { showScreen('screen-picker'); }
+  enableAlerts(false);   // quietly keep this phone's alerts registered
+});
+
+/* ===== Instant alerts (Web Push) ===== */
+function b64ToBytes(b64){
+  var pad='='.repeat((4-b64.length%4)%4), raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  var out=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out;
+}
+function pushSupported(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+function deviceName(){
+  var ua=navigator.userAgent, m=ua.match(/Android [\d.]+;\s*([^;)]+)/);
+  return (m ? m[1].trim() : (/iPhone|iPad/.test(ua) ? 'iPhone/iPad' : (/Windows/.test(ua)?'Windows PC':(/Mac/.test(ua)?'Mac':(/CrOS/.test(ua)?'Chromebook':'Device'))))) + ' · ' + new Date().toLocaleDateString('en-US');
+}
+function hubClient(){ return supabase.createClient(CONFIGS.main.url, CONFIGS.main.key); }
+async function enableAlerts(fromTap){
+  if(!pushSupported()){ refreshAlertsUI(); return; }
+  try{
+    var perm = Notification.permission;
+    if(perm==='default'){
+      if(!fromTap){ refreshAlertsUI(); return; }
+      perm = await Notification.requestPermission();
+    }
+    if(perm!=='granted'){ refreshAlertsUI(); return; }
+    var reg = await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    var sub = await reg.pushManager.getSubscription();
+    if(sub){
+      var k = sub.options && sub.options.applicationServerKey;
+      if(k && btoa(String.fromCharCode.apply(null,new Uint8Array(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'') !== VAPID_PUBLIC){ await sub.unsubscribe(); sub=null; }
+    }
+    if(!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
+    var r = await hubClient().rpc('gy_push_subscribe', { p_password: ADMIN_PW, p_sub: sub.toJSON(), p_device: deviceName() });
+    if(r.error) throw r.error;
+    try{ localStorage.setItem('gy_alerts','on'); }catch(e){}
+    if(fromTap) toast('Notifications are on for this device ✓');
+  }catch(e){
+    console.error('Alerts setup failed', e);
+    try{ localStorage.setItem('gy_alerts','error'); }catch(_){}
+    if(fromTap) toast('Could not turn on alerts. Check your connection and try again.');
+  }
+  refreshAlertsUI();
+}
+async function sendTestAlert(btn){
+  if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+  try{
+    var r = await hubClient().rpc('gy_push_ping', { p_password: ADMIN_PW });
+    if(r.error) throw r.error;
+    toast('Test alert sent to ' + r.data + ' device' + (r.data==1?'':'s') + '. It should arrive in a few seconds.');
+  }catch(e){ toast('Test failed — the alert service is not set up yet.'); }
+  if(btn){ btn.disabled=false; btn.textContent='Send test alert'; }
+}
+function refreshAlertsUI(){
+  var box=document.getElementById('alertsBox'); if(!box) return;
+  var t=document.getElementById('alertsTitle'), m=document.getElementById('alertsMsg'), a=document.getElementById('alertsAct');
+  box.classList.remove('is-on','is-off');
+  var state = !pushSupported() ? 'unsupported' : Notification.permission;
+  var saved=''; try{ saved=localStorage.getItem('gy_alerts')||''; }catch(e){}
+  if(state==='granted' && saved==='on'){
+    box.classList.add('is-on');
+    t.textContent='Alerts are on for this device';
+    m.textContent='New job applications, enquiries, leads, reviews, subscribers and chats from all websites arrive instantly, even when this app is closed.';
+    a.innerHTML='<button class="btn btn--dark" onclick="sendTestAlert(this)">Send test alert</button>';
+  } else if(state==='denied'){
+    box.classList.add('is-off');
+    t.textContent='Notifications are blocked';
+    m.textContent='Open your phone Settings → Apps → GY Admin (or Chrome) → Notifications, turn them on, then come back here.';
+    a.innerHTML='<button class="btn btn--dark" onclick="enableAlerts(true)">Try again</button>';
+  } else if(state==='unsupported'){
+    box.classList.add('is-off');
+    t.textContent='Alerts need the installed app';
+    m.textContent='Open this page in Chrome on Android and install it (menu ⋮ → Install app / Add to Home screen) to get notifications.';
+    a.innerHTML='';
+  } else {
+    t.textContent='Turn on instant alerts';
+    m.textContent='Get a notification on this device for every new job application, enquiry, lead, review and chat from all websites.';
+    a.innerHTML='<button class="btn btn--gold" onclick="enableAlerts(true)">Allow notifications</button>';
+  }
+}
+
+/* Messages from the service worker: open a dashboard / refresh lists */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message', function(ev){
+    var d = ev.data || {};
+    if(d.type==='gy-open' && d.url){
+      try{ history.replaceState(null,'',d.url); }catch(e){}
+      openDeepLink(deepLink());
+    } else if(d.type==='gy-push' && CURRENT_SITE && (!d.site || d.site===CURRENT_SITE)){
+      if(CURRENT_SITE==='main') loadAllMain(); else { loadHcwaLeads(); loadReviews('h'); loadChats('h'); loadSubscribers('h'); }
+    }
+  });
+}
 
 function showTab(prefix,name){
   document.querySelectorAll('[data-tab^="'+prefix+'-"]').forEach(function(tab){
@@ -558,6 +748,7 @@ function showTab(prefix,name){
     var pane = document.getElementById('pane-'+prefix+'-'+t);
     if(pane) pane.classList.toggle('active', t===name);
     tab.classList.toggle('active', t===name);
+    if(t===name && tab.scrollIntoView && window.innerWidth<=680){ try{tab.scrollIntoView({inline:'center',block:'nearest'});}catch(e){} }
   });
 }
 function loadAllMain(){ loadArticles(); loadEnquiries(); loadJobsAdmin(); loadApplications(); loadReviews('m'); loadChats('m'); loadSubscribers('m'); }

@@ -26,3 +26,16 @@ A single unified, installable PWA admin dashboard for both:
 - `manifest.json` — PWA manifest
 - `sw.js` — service worker (enables install + basic offline caching)
 - `icons/` — app icons (192px, 512px) using the real Golden Years logo
+
+## Instant phone alerts (added Dec 2026)
+
+- One password on the first screen, entered once per device; then the cards for every dashboard.
+- Right after the password, the device asks to allow notifications. Each new submission on any website
+  (job application, enquiry, Home Care WA lead, review, email subscriber, first message of a website chat)
+  sends a push notification to every device that allowed alerts, even when the app is closed.
+- Tapping a notification opens the right dashboard and tab.
+- How it works: an `after insert` trigger in each website's Supabase project calls `/api/push-notify`
+  (this app, via pg_net). The function asks the Home Health Supabase project for the push keys and the
+  list of devices (`gy_push_targets`, protected by a shared secret) and sends the alerts with `web-push`.
+- The SQL that sets this up is kept out of this public repo because it contains the secret and keys.
+- "Send test alert" on the cards screen checks the whole chain.
